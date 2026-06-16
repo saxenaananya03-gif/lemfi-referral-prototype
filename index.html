@@ -185,25 +185,37 @@
   .copy-btn-sm:active{background:rgba(255,255,255,0.12);}
 
   /* track screen (light) */
-  .track-head{display:flex;align-items:center;gap:14px;padding:8px 0 18px;}
-  .back{font-size:22px;color:var(--ink);}
+  .track-head{display:flex;align-items:center;gap:14px;padding:8px 0 16px;}
+  .back{font-size:22px;color:var(--ink);cursor:pointer;}
   .track-head h2{font-family:var(--font-display);font-weight:800;font-size:22px;}
-  .summary{display:flex;gap:12px;margin-bottom:6px;}
+  .summary{display:flex;gap:12px;margin-bottom:16px;}
   .stat{flex:1;background:var(--cream);border-radius:16px;padding:14px 16px;}
-  .stat .k{color:var(--muted);font-size:13px;font-weight:500;}
+  .stat .k{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
   .stat .v{font-family:var(--font-display);font-weight:800;font-size:26px;margin-top:4px;}
   .stat .v.green{color:var(--green);}
   .stat .v.amber{color:var(--amber);}
-  .friend{padding:18px 0;border-bottom:1px solid var(--line);}
+
+  /* friend row card */
+  .friend{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;border:1px solid var(--line);}
   .friend .top{display:flex;align-items:center;gap:12px;}
-  .friend .nm{font-weight:600;font-size:16px;}
-  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-left:auto;}
+  .friend .nm{font-weight:700;font-size:15px;color:var(--ink);}
+  .friend .ph{font-size:12px;color:var(--muted);margin-top:2px;}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-left:auto;white-space:nowrap;}
   .pill.done{background:var(--green-pill-bg);color:var(--green-pill-text);}
   .pill.wait{background:#FBEFD6;color:#9A6A12;}
-  .friend .note{color:var(--muted);font-size:14px;margin:10px 0 0 54px;line-height:1.45;}
-  .friend .note b{color:var(--ink);}
-  .friend .earned{color:var(--green);font-weight:600;font-size:14px;margin:8px 0 0 54px;}
-  .remind{margin:12px 0 0 54px;background:#fff;border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:14px;padding:9px 20px;border-radius:24px;}
+  .pill.invited{background:#EEF0FF;color:#5046E5;}
+
+  /* status line under the name row */
+  .friend .status-line{font-size:13px;color:var(--muted);margin:8px 0 0 54px;line-height:1.45;}
+  .friend .status-line b{color:var(--ink);}
+  .friend .earned-line{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin:8px 0 0 54px;}
+  .friend .earned-line svg{flex-shrink:0;}
+
+  /* action row */
+  .friend .actions{display:flex;align-items:center;gap:10px;margin:12px 0 0 54px;}
+  .remind-btn{background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:9px 20px;border-radius:24px;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;}
+  .remind-btn:active{opacity:0.85;}
+  .done-btn{background:var(--green-pill-bg);color:var(--green-pill-text);font-weight:700;font-size:13px;padding:9px 16px;border-radius:24px;border:1.5px solid rgba(26,166,75,0.25);cursor:default;display:flex;align-items:center;gap:6px;}
 </style>
 </head>
 <body>
@@ -271,8 +283,7 @@
               <button class="copy-btn-sm" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1600)">Copy</button>
             </div>
             <button class="wa-btn" style="margin-top:0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0112 4zm-2.7 3.8c-.2 0-.4 0-.6.4-.2.4-.8 1.9.5 3.5 1.3 1.6 2.6 2.4 3.9 2.7 1.3.3 1.7 0 2-.3.3-.3.3-.9.2-1-.1-.1-.3-.2-.6-.3-.3-.1-1-.5-1.2-.5-.2 0-.3 0-.5.2-.1.2-.5.6-.6.7-.1.1-.2.1-.4 0-1-.4-1.7-1.4-1.8-1.6-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.3 0-.4 0-.1-.5-1.2-.6-1.6-.1-.4-.3-.3-.4-.3h-.2z"/></svg>
-              Invite via WhatsApp
+              Share invite
             </button>
           </div>
 
@@ -337,8 +348,7 @@
               <button class="copy-btn-sm" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1600)">Copy</button>
             </div>
             <button class="wa-btn" style="margin-top:0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0112 4zm-2.7 3.8c-.2 0-.4 0-.6.4-.2.4-.8 1.9.5 3.5 1.3 1.6 2.6 2.4 3.9 2.7 1.3.3 1.7 0 2-.3.3-.3.3-.9.2-1-.1-.1-.3-.2-.6-.3-.3-.1-1-.5-1.2-.5-.2 0-.3 0-.5.2-.1.2-.5.6-.6.7-.1.1-.2.1-.4 0-1-.4-1.7-1.4-1.8-1.6-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.3 0-.4 0-.1-.5-1.2-.6-1.6-.1-.4-.3-.3-.4-.3h-.2z"/></svg>
-              Invite via WhatsApp
+              Share invite
             </button>
           </div>
 
@@ -382,42 +392,86 @@
             <div class="stat"><div class="k">Pending</div><div class="v amber">£35</div></div>
           </div>
 
+          <!-- Completed: Aisha -->
           <div class="friend">
             <div class="top">
               <div class="av" style="background:#6C5DD6;">A</div>
-              <div class="nm">Aisha Bello</div>
+              <div>
+                <div class="nm">Aisha Bello</div>
+                <div class="ph">+44 7700 3318</div>
+              </div>
               <span class="pill done">Paid</span>
             </div>
-            <div class="earned">✓ Transferred — you earned £10</div>
+            <div class="earned-line">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Transferred — you earned £10
+            </div>
+            <div class="actions">
+              <div class="done-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                Done
+              </div>
+            </div>
           </div>
 
+          <!-- Completed: Sneha -->
           <div class="friend">
             <div class="top">
               <div class="av" style="background:#1AA64B;">S</div>
-              <div class="nm">Sneha Kapoor</div>
+              <div>
+                <div class="nm">Sneha Kapoor</div>
+                <div class="ph">+44 7700 8279</div>
+              </div>
               <span class="pill done">Paid</span>
             </div>
-            <div class="earned">✓ Transferred — you earned £15</div>
+            <div class="earned-line">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Transferred — you earned £15
+            </div>
+            <div class="actions">
+              <div class="done-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                Done
+              </div>
+            </div>
           </div>
 
+          <!-- Pending: Rohan — signed up, no transfer -->
           <div class="friend">
             <div class="top">
               <div class="av" style="background:#E8A83A;">R</div>
-              <div class="nm">Rohan Mehta</div>
+              <div>
+                <div class="nm">Rohan Mehta</div>
+                <div class="ph">+44 7700 9272</div>
+              </div>
               <span class="pill wait">Almost there</span>
             </div>
-            <div class="note">Signed up — no transfer yet. <b>£20 lands for you</b> the moment he sends £100.</div>
-            <button class="remind">Remind Rohan</button>
+            <div class="status-line">Signed up — no transfer yet. <b>£20 lands for you</b> when he sends £100.</div>
+            <div class="actions">
+              <button class="remind-btn" onclick="this.textContent='Sent ✓';this.style.background='#0FA968';setTimeout(()=>{this.innerHTML='<svg width=14 height=14 viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/><path d='M13.7 21a2 2 0 0 1-3.4 0'/></svg> Remind Rohan';this.style.background='var(--green)'},2000)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                Remind Rohan
+              </button>
+            </div>
           </div>
 
+          <!-- Pending: Sam — invited, hasn't joined -->
           <div class="friend">
             <div class="top">
               <div class="av" style="background:#7A7A8C;">S</div>
-              <div class="nm">Sam Thomas</div>
-              <span class="pill wait">Invited</span>
+              <div>
+                <div class="nm">Sam Thomas</div>
+                <div class="ph">+44 7700 5510</div>
+              </div>
+              <span class="pill invited">Invited</span>
             </div>
-            <div class="note">Invited — hasn't joined yet. A nudge often does it.</div>
-            <button class="remind">Remind Sam</button>
+            <div class="status-line">Invited — hasn't joined yet. A nudge often does it.</div>
+            <div class="actions">
+              <button class="remind-btn" onclick="this.textContent='Sent ✓';this.style.background='#0FA968';setTimeout(()=>{this.innerHTML='<svg width=14 height=14 viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/><path d='M13.7 21a2 2 0 0 1-3.4 0'/></svg> Remind Sam';this.style.background='var(--green)'},2000)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                Remind Sam
+              </button>
+            </div>
           </div>
         </div>
       </div>
