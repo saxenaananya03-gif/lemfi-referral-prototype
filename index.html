@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LemFi Referral — Milestone Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --font-display:'Baloo 2',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+    --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+    --purple:#6C5DD6;
+    --purple-deep:#4E3FB0;
+    --purple-card:rgba(255,255,255,0.14);
+    --purple-code:#574AC0;
+    --green:#1AA64B;
+    --green-bright:#54CE7C;
+    --green-ink:#0B5C2C;
+    --green-pill-bg:#D7F3E1;
+    --green-pill-text:#0B6B33;
+    --cream:#F8F2E8;
+    --ink:#1C1B33;
+    --muted:#7A7A8C;
+    --line:rgba(28,27,51,0.10);
+    --amber:#E8A83A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:#E7E6EC;
+    color:var(--ink);
+    padding:40px 24px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page-head{max-width:1160px;margin:0 auto 36px;}
+  .page-head h1{font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-0.5px;}
+  .page-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:680px;line-height:1.6;}
+  .row{
+    display:flex;gap:48px;justify-content:center;align-items:flex-start;
+    flex-wrap:wrap;max-width:1240px;margin:0 auto;
+  }
+  .frame-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .caption{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;}
+  .device{
+    width:340px;border-radius:46px;background:#0E0E14;padding:10px;
+    box-shadow:0 26px 60px rgba(20,18,50,0.30);
+  }
+  .screen{
+    border-radius:38px;overflow:hidden;background:var(--purple);
+    height:720px;overflow-y:auto;position:relative;
+  }
+  .screen::-webkit-scrollbar{width:0;}
+  .screen.light{background:#FFFFFF;}
+
+  /* status bar */
+  .status{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px 4px;font-size:14px;font-weight:600;color:#fff;
+  }
+  .screen.light .status{color:var(--ink);}
+  .status .right{display:flex;align-items:center;gap:6px;font-size:12px;}
+  .batt{border:1.5px solid currentColor;border-radius:4px;padding:1px 4px;font-size:10px;font-weight:700;}
+
+  /* ── sticky widget ─────────────────────────────── */
+  .sticky-widget{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(74,60,180,0.96);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:10px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+
+  /* social proof row inside sticky */
+  .proof-sticky{
+    display:flex;align-items:center;gap:8px;
+    color:#fff;font-size:12px;font-weight:500;
+    min-height:20px;
+  }
+  .proof-sticky .dotlive{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green-bright);flex-shrink:0;
+    box-shadow:0 0 0 3px rgba(84,206,124,0.25);
+  }
+  .proof-sticky b{color:#CFF6DC;}
+  .proof-val{transition:opacity 0.3s,transform 0.3s;}
+  .proof-val.fade-out{opacity:0;transform:translateY(4px);}
+
+  /* code + invite row inside sticky */
+  .sticky-bottom{display:flex;align-items:center;gap:8px;}
+  .code-inline{
+    flex:1;background:rgba(255,255,255,0.13);border-radius:12px;
+    padding:8px 12px;display:flex;flex-direction:column;gap:1px;
+  }
+  .code-inline .lbl{color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;letter-spacing:0.4px;}
+  .code-inline .val{color:#fff;font-weight:700;font-size:15px;letter-spacing:1.2px;}
+  .copy-sm{
+    background:transparent;border:1.5px solid rgba(255,255,255,0.55);
+    color:#fff;font-weight:600;font-size:12px;padding:6px 12px;border-radius:20px;
+    white-space:nowrap;cursor:pointer;
+  }
+  .copy-sm:active{background:rgba(255,255,255,0.1);}
+  .invite-sm{
+    background:var(--green);color:#fff;font-weight:700;font-size:13px;
+    padding:10px 16px;border-radius:24px;border:none;white-space:nowrap;cursor:pointer;
+    flex-shrink:0;
+  }
+  .invite-sm:active{opacity:0.85;}
+
+  .pad{padding:4px 22px 22px;}
+
+  /* top nav row */
+  .topnav{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px;}
+  .xbtn{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink);font-weight:600;}
+  .track-pill{background:var(--green-pill-bg);color:var(--green-pill-text);font-weight:700;font-size:14px;padding:10px 18px;border-radius:30px;display:flex;align-items:center;gap:6px;}
+
+  /* hero */
+  .illus{display:flex;justify-content:center;margin:2px 0 8px;}
+  .headline{font-family:var(--font-display);font-weight:800;color:#fff;font-size:28px;line-height:1.1;letter-spacing:-0.3px;}
+  .subline{color:rgba(255,255,255,0.85);font-size:14px;line-height:1.45;margin-top:8px;}
+
+  /* earnings hero (returning) */
+  .earn-label{color:rgba(255,255,255,0.78);font-size:15px;font-weight:500;}
+  .earn-big{font-family:var(--font-display);font-weight:800;color:#fff;font-size:52px;line-height:1;margin:4px 0 6px;letter-spacing:-1px;}
+  .earn-sub{color:#CFF6DC;font-size:15px;font-weight:600;}
+
+  /* cards */
+  .card{background:#fff;border-radius:20px;padding:18px;margin-top:16px;}
+  .card.glass{background:#fff;}
+  .card-title{font-weight:700;font-size:15px;color:var(--ink);}
+  .card.glass .card-title{color:var(--ink);}
+
+  /* milestone ladder */
+  .ladder{display:flex;justify-content:space-between;margin-top:16px;}
+  .rung{flex:1;text-align:center;}
+  .rung .step{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;}
+  .rung .amt{font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--ink);margin:6px 0 10px;}
+  .rail{position:relative;height:14px;margin-top:2px;}
+  .rail .line{position:absolute;top:6px;left:8%;right:8%;height:2px;background:var(--line);}
+  .dots{position:relative;display:flex;justify-content:space-between;padding:0 6px;}
+  .dot{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #C9C6E8;z-index:1;}
+  .dot.on{background:var(--green);border-color:var(--green);}
+  .dot.next{background:#fff;border-color:var(--green);box-shadow:0 0 0 4px rgba(26,166,75,0.18);}
+
+  /* next milestone (returning) */
+  .next-card{background:#fff;border-radius:20px;padding:18px;margin-top:18px;}
+  .next-card .big{font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--ink);}
+  .next-card .big span{color:var(--green);}
+  .mini-rail{display:flex;align-items:center;gap:8px;margin-top:14px;}
+  .mini-rail .seg{flex:1;height:6px;border-radius:6px;background:#EAE8F6;}
+  .mini-rail .seg.on{background:var(--green);}
+  .mini-note{color:var(--muted);font-size:13px;margin-top:10px;}
+
+  /* contacts */
+  .contact{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);}
+  .contact:first-of-type{border-top:none;}
+  .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0;}
+  .contact .nm{font-weight:600;font-size:15px;}
+  .contact .ph{color:var(--muted);font-size:13px;}
+  .inv-btn{margin-left:auto;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:24px;border:none;}
+
+  .wa-btn{width:100%;background:var(--green);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:30px;border:none;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;}
+
+  .fine{text-align:center;color:rgba(255,255,255,0.62);font-size:12px;margin-top:14px;line-height:1.5;}
+  .fine u{text-decoration:underline;}
+
+
+  /* trust + code stack above CTA */
+  .pre-cta{margin-top:12px;}
+  .proof-inline{display:flex;align-items:center;gap:8px;background:var(--purple-card);border-radius:14px;padding:9px 14px;margin-bottom:8px;color:#fff;font-size:13px;line-height:1.4;}
+  .proof-inline .dotlive{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex-shrink:0;box-shadow:0 0 0 3px rgba(84,206,124,0.22);}
+  .proof-inline b{color:#CFF6DC;}
+  .proof-inline .proof-val{transition:opacity 0.3s,transform 0.3s;}
+  .codebox-sm{background:var(--purple-code);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .codebox-sm .lbl{color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:0.3px;}
+  .codebox-sm .code{color:#fff;font-weight:700;font-size:18px;letter-spacing:1.2px;}
+  .copy-btn-sm{border:1.5px solid rgba(255,255,255,0.6);color:#fff;background:transparent;border-radius:20px;padding:7px 16px;font-weight:600;font-size:13px;cursor:pointer;}
+  .copy-btn-sm:active{background:rgba(255,255,255,0.12);}
+
+  /* track screen (light) */
+  .track-head{display:flex;align-items:center;gap:14px;padding:8px 0 18px;}
+  .back{font-size:22px;color:var(--ink);}
+  .track-head h2{font-family:var(--font-display);font-weight:800;font-size:22px;}
+  .summary{display:flex;gap:12px;margin-bottom:6px;}
+  .stat{flex:1;background:var(--cream);border-radius:16px;padding:14px 16px;}
+  .stat .k{color:var(--muted);font-size:13px;font-weight:500;}
+  .stat .v{font-family:var(--font-display);font-weight:800;font-size:26px;margin-top:4px;}
+  .stat .v.green{color:var(--green);}
+  .stat .v.amber{color:var(--amber);}
+  .friend{padding:18px 0;border-bottom:1px solid var(--line);}
+  .friend .top{display:flex;align-items:center;gap:12px;}
+  .friend .nm{font-weight:600;font-size:16px;}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-left:auto;}
+  .pill.done{background:var(--green-pill-bg);color:var(--green-pill-text);}
+  .pill.wait{background:#FBEFD6;color:#9A6A12;}
+  .friend .note{color:var(--muted);font-size:14px;margin:10px 0 0 54px;line-height:1.45;}
+  .friend .note b{color:var(--ink);}
+  .friend .earned{color:var(--green);font-weight:600;font-size:14px;margin:8px 0 0 54px;}
+  .remind{margin:12px 0 0 54px;background:#fff;border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:14px;padding:9px 20px;border-radius:24px;}
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>LemFi referral — milestone redesign</h1>
+  <p>Social proof at the top with a rotating value. Referral code + Invite friends as a sticky widget that stays visible as you scroll. Three states: new user · returning user · track referrals.</p>
+</div>
+
+<div class="row">
+
+  <!-- ===================== SCREEN 1: NEW USER ===================== -->
+  <div class="frame-wrap">
+    <div class="caption">New user</div>
+    <div class="device">
+      <div class="screen" id="screen1">
+        <div class="status">
+          <span>12:06</span>
+          <span class="right">●●●● <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 2C5 2 2.5 3.2 1 5l7 6 7-6c-1.5-1.8-4-3-7-3z" opacity="0.9"/></svg> <span class="batt">73</span></span>
+        </div>
+
+
+        <div class="pad">
+          <div class="topnav">
+            <div class="xbtn">✕</div>
+            <div class="track-pill">Track your invites ›</div>
+          </div>
+
+          <div class="illus">
+            <svg width="160" height="88" viewBox="0 0 180 110" fill="none">
+              <ellipse cx="90" cy="95" rx="72" ry="10" fill="rgba(0,0,0,0.15)"/>
+              <rect x="30" y="30" width="120" height="60" rx="12" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+              <rect x="30" y="30" width="120" height="20" rx="12" fill="rgba(255,255,255,0.15)"/>
+              <path d="M30 42 L90 62 L150 42" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+              <circle cx="90" cy="62" r="18" fill="rgba(26,166,75,0.85)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+              <text x="90" y="67" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter">£10</text>
+            </svg>
+          </div>
+
+          <div class="headline">Invite 1 friend and<br>both of you get £10</div>
+          <div class="subline">When they make their first transfer of £100 to any of 30+ countries.</div>
+
+          <div class="card glass" style="margin-top:12px;">
+            <div class="card-title">Reward grows as you invite more</div>
+            <div class="ladder">
+              <div class="rung"><div class="step">1st</div><div class="amt">£10</div></div>
+              <div class="rung"><div class="step">2nd</div><div class="amt">£15</div></div>
+              <div class="rung"><div class="step">3rd</div><div class="amt">£20</div></div>
+              <div class="rung"><div class="step">4th+</div><div class="amt" style="color:var(--amber);">£30</div></div>
+            </div>
+            <div class="rail">
+              <div class="line"></div>
+              <div class="dots">
+                <div class="dot next"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot" style="border-color:#E8A83A;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pre-cta">
+            <div class="proof-inline"><span class="dotlive"></span><span class="proof-val" id="proof1"><b>12,400 people</b> invited a friend on LemFi this month</span></div>
+            <div class="codebox-sm">
+              <div><div class="lbl">Your referral code</div><div class="code">PRAJVU7P</div></div>
+              <button class="copy-btn-sm" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1600)">Copy</button>
+            </div>
+            <button class="wa-btn" style="margin-top:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0112 4zm-2.7 3.8c-.2 0-.4 0-.6.4-.2.4-.8 1.9.5 3.5 1.3 1.6 2.6 2.4 3.9 2.7 1.3.3 1.7 0 2-.3.3-.3.3-.9.2-1-.1-.1-.3-.2-.6-.3-.3-.1-1-.5-1.2-.5-.2 0-.3 0-.5.2-.1.2-.5.6-.6.7-.1.1-.2.1-.4 0-1-.4-1.7-1.4-1.8-1.6-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.3 0-.4 0-.1-.5-1.2-.6-1.6-.1-.4-.3-.3-.4-.3h-.2z"/></svg>
+              Invite via WhatsApp
+            </button>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-title" style="margin-bottom:4px;">Or invite a contact, one tap</div>
+            <div class="contact">
+              <div class="av" style="background:#1AA64B;">R</div>
+              <div><div class="nm">Rohan Mehta</div><div class="ph">+44 7700 9272</div></div>
+              <button class="inv-btn">Invite</button>
+            </div>
+            <div class="contact">
+              <div class="av" style="background:#6C5DD6;">S</div>
+              <div><div class="nm">Sneha Kapoor</div><div class="ph">+44 7700 8279</div></div>
+              <button class="inv-btn">Invite</button>
+            </div>
+            <div class="contact">
+              <div class="av" style="background:#E8A83A;">S</div>
+              <div><div class="nm">Sam Thomas</div><div class="ph">+44 7700 5510</div></div>
+              <button class="inv-btn">Invite</button>
+            </div>
+          </div>
+
+          <div class="fine" style="margin-top:18px;">Full reward terms: account verified, £100 deposited and a £100 transfer completed. <u>Terms apply.</u></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 2: RETURNING USER ===================== -->
+  <div class="frame-wrap">
+    <div class="caption">Returning user</div>
+    <div class="device">
+      <div class="screen" id="screen2">
+        <div class="status">
+          <span>12:56</span>
+          <span class="right">●●●● <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 2C5 2 2.5 3.2 1 5l7 6 7-6c-1.5-1.8-4-3-7-3z" opacity="0.9"/></svg> <span class="batt">25</span></span>
+        </div>
+
+
+        <div class="pad">
+          <div class="topnav">
+            <div class="xbtn">✕</div>
+            <div class="track-pill">Track your invites ›</div>
+          </div>
+
+          <div class="earn-label">You've earned so far</div>
+          <div class="earn-big">£25</div>
+          <div class="earn-sub">● 2 friends now transacting</div>
+
+          <div class="next-card">
+            <div class="big">Your next invite is worth <span>£20</span></div>
+            <div class="mini-rail">
+              <div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div>
+            </div>
+            <div class="mini-note">2 done · £30 for every friend after the next one.</div>
+          </div>
+
+          <div class="pre-cta">
+            <div class="proof-inline"><span class="dotlive"></span><span class="proof-val" id="proof2">Your last transfer landed in <b>4 minutes</b>. Friends notice that.</span></div>
+            <div class="codebox-sm">
+              <div><div class="lbl">Your referral code</div><div class="code">PRAJVU7P</div></div>
+              <button class="copy-btn-sm" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1600)">Copy</button>
+            </div>
+            <button class="wa-btn" style="margin-top:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0112 4zm-2.7 3.8c-.2 0-.4 0-.6.4-.2.4-.8 1.9.5 3.5 1.3 1.6 2.6 2.4 3.9 2.7 1.3.3 1.7 0 2-.3.3-.3.3-.9.2-1-.1-.1-.3-.2-.6-.3-.3-.1-1-.5-1.2-.5-.2 0-.3 0-.5.2-.1.2-.5.6-.6.7-.1.1-.2.1-.4 0-1-.4-1.7-1.4-1.8-1.6-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.3 0-.4 0-.1-.5-1.2-.6-1.6-.1-.4-.3-.3-.4-.3h-.2z"/></svg>
+              Invite via WhatsApp
+            </button>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-title" style="margin-bottom:4px;">Invite a contact, one tap</div>
+            <div class="contact">
+              <div class="av" style="background:#1AA64B;">R</div>
+              <div><div class="nm">Rohan Mehta</div><div class="ph">+44 7700 9272</div></div>
+              <button class="inv-btn">Invite</button>
+            </div>
+            <div class="contact">
+              <div class="av" style="background:#6C5DD6;">A</div>
+              <div><div class="nm">Aisha Bello</div><div class="ph">+44 7700 3318</div></div>
+              <button class="inv-btn">Invite</button>
+            </div>
+          </div>
+
+          <div class="fine" style="margin-top:18px;">Reward credited once your friend completes their first £100 transfer. <u>Terms apply.</u></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 3: TRACK REFERRALS ===================== -->
+  <div class="frame-wrap">
+    <div class="caption">Track referrals</div>
+    <div class="device">
+      <div class="screen light">
+        <div class="status">
+          <span>12:57</span>
+          <span class="right">●●●● <svg width="16" height="12" viewBox="0 0 16 12" fill="#1C1B33"><path d="M8 2C5 2 2.5 3.2 1 5l7 6 7-6c-1.5-1.8-4-3-7-3z" opacity="0.9"/></svg> <span class="batt">25</span></span>
+        </div>
+        <div class="pad">
+          <div class="track-head">
+            <span class="back">←</span>
+            <h2>Track referrals</h2>
+          </div>
+
+          <div class="summary">
+            <div class="stat"><div class="k">Earned</div><div class="v green">£25</div></div>
+            <div class="stat"><div class="k">Pending</div><div class="v amber">£35</div></div>
+          </div>
+
+          <div class="friend">
+            <div class="top">
+              <div class="av" style="background:#6C5DD6;">A</div>
+              <div class="nm">Aisha Bello</div>
+              <span class="pill done">Paid</span>
+            </div>
+            <div class="earned">✓ Transferred — you earned £10</div>
+          </div>
+
+          <div class="friend">
+            <div class="top">
+              <div class="av" style="background:#1AA64B;">S</div>
+              <div class="nm">Sneha Kapoor</div>
+              <span class="pill done">Paid</span>
+            </div>
+            <div class="earned">✓ Transferred — you earned £15</div>
+          </div>
+
+          <div class="friend">
+            <div class="top">
+              <div class="av" style="background:#E8A83A;">R</div>
+              <div class="nm">Rohan Mehta</div>
+              <span class="pill wait">Almost there</span>
+            </div>
+            <div class="note">Signed up — no transfer yet. <b>£20 lands for you</b> the moment he sends £100.</div>
+            <button class="remind">Remind Rohan</button>
+          </div>
+
+          <div class="friend">
+            <div class="top">
+              <div class="av" style="background:#7A7A8C;">S</div>
+              <div class="nm">Sam Thomas</div>
+              <span class="pill wait">Invited</span>
+            </div>
+            <div class="note">Invited — hasn't joined yet. A nudge often does it.</div>
+            <button class="remind">Remind Sam</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Rotating social proof for new user screen
+  const proofLines1 = [
+    '<b>12,400 people</b> invited a friend on LemFi this month',
+    'Priya in London just earned <b>£10</b>',
+    'Aisha in Birmingham just earned <b>£30</b>',
+    '<b>2 million+</b> members use LemFi to send money globally',
+  ];
+  const proofLines2 = [
+    'Your last transfer landed in <b>4 minutes</b>. Friends notice that.',
+    'Aisha in Birmingham just earned <b>£30</b>',
+    '<b>12,400 people</b> invited a friend this month',
+    'Sneha in Leeds just earned <b>£15</b>',
+  ];
+
+  function rotateProof(elId, lines) {
+    let i = 0;
+    const el = document.getElementById(elId);
+    if (!el) return;
+    setInterval(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(4px)';
+      setTimeout(() => {
+        i = (i + 1) % lines.length;
+        el.innerHTML = lines[i];
+        el.style.transition = 'opacity 0.35s, transform 0.35s';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 320);
+    }, 2800);
+  }
+
+  rotateProof('proof1', proofLines1);
+  rotateProof('proof2', proofLines2);
+</script>
+</body>
+</html>
